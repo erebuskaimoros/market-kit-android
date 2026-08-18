@@ -94,15 +94,16 @@ interface CoinDao {
     ) {
 
         fun token(coin: Coin): Token {
-            val tokenType = if (tokenEntity.decimals != null) {
+            val normalizedTokenEntity = CoinCatalogNormalizer.normalize(tokenEntity)
+            val tokenType = if (normalizedTokenEntity.decimals != null) {
                 TokenType.fromType(
-                    tokenEntity.type,
-                    tokenEntity.reference
+                    normalizedTokenEntity.type,
+                    normalizedTokenEntity.reference
                 )
             } else {
                 TokenType.Unsupported(
-                    tokenEntity.type,
-                    tokenEntity.reference
+                    normalizedTokenEntity.type,
+                    normalizedTokenEntity.reference
                 )
             }
 
@@ -110,7 +111,7 @@ interface CoinDao {
                 coin,
                 blockchainEntity.blockchain,
                 tokenType,
-                tokenEntity.decimals ?: 0
+                normalizedTokenEntity.decimals ?: 0
             )
         }
 

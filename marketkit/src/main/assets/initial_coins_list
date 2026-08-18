@@ -4692,7 +4692,7 @@ INSERT INTO TokenEntity VALUES('prizm','prizm','native',null,'');
 INSERT INTO TokenEntity VALUES('pocketcoin','pocketcoin','native',null,'');
 INSERT INTO TokenEntity VALUES('poly-peg-mdex','binance-smart-chain','eip20',18,'0xaee4164c1ee46ed0bbc34790f1a3d1fc87796668');
 INSERT INTO TokenEntity VALUES('project-with','kaia','eip20',18,'0x275f942985503d8ce9558f8377cc526a3aba3566');
-INSERT INTO TokenEntity VALUES('ripple','ripple','native',null,'');
+INSERT INTO TokenEntity VALUES('ripple','ripple','native',6,'');
 INSERT INTO TokenEntity VALUES('radix','radix','native',null,'');
 INSERT INTO TokenEntity VALUES('quant-network','ethereum','eip20',18,'0x4a220e6096b25eadb88358cb44068a3248254675');
 INSERT INTO TokenEntity VALUES('qtum','qtum','native',null,'');

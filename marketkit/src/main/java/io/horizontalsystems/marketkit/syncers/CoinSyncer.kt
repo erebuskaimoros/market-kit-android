@@ -39,7 +39,9 @@ class CoinSyncer(
         disposable = Single.zip(
             hsProvider.allCoinsSingle().map { it.map { coinResponse -> coinEntity(coinResponse) } },
             hsProvider.allBlockchainsSingle().map { it.map { blockchainResponse -> blockchainEntity(blockchainResponse) } },
-            hsProvider.allTokensSingle().map { it.map { tokenResponse -> tokenEntity(tokenResponse) } }
+            hsProvider.allTokensSingle().map {
+                CoinCatalogNormalizer.normalize(it).map { tokenResponse -> tokenEntity(tokenResponse) }
+            }
         ) { r1, r2, r3 -> Triple(r1, r2, r3) }
             .subscribeOn(Schedulers.io())
             .observeOn(Schedulers.io())

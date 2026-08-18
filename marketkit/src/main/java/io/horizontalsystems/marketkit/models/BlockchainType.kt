@@ -22,6 +22,9 @@ sealed class BlockchainType : Parcelable {
     object Dogecoin : BlockchainType()
 
     @Parcelize @Serializable
+    object Ripple : BlockchainType()
+
+    @Parcelize @Serializable
     object Dash : BlockchainType()
 
     @Parcelize @Serializable
@@ -91,6 +94,7 @@ sealed class BlockchainType : Parcelable {
             is ECash -> "ecash"
             is Litecoin -> "litecoin"
             is Dogecoin -> "dogecoin"
+            is Ripple -> "ripple"
             is Dash -> "dash"
             is Zcash -> "zcash"
             is Ethereum -> "ethereum"
@@ -128,6 +132,7 @@ sealed class BlockchainType : Parcelable {
         ECash -> "ecash"
         Litecoin -> "litecoin"
         Dogecoin -> "dogecoin"
+        Ripple -> "ripple"
         Dash -> "dash"
         Zcash -> "zcash"
         Ethereum -> "ethereum"
@@ -160,6 +165,7 @@ sealed class BlockchainType : Parcelable {
                 "ecash" -> ECash
                 "litecoin" -> Litecoin
                 "dogecoin" -> Dogecoin
+                "ripple" -> Ripple
                 "dash" -> Dash
                 "zcash" -> Zcash
                 "ethereum" -> Ethereum

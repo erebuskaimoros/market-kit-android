@@ -67,6 +67,11 @@ abstract class MarketDatabase : RoomDatabase() {
                         val loadedCount = loadInitialCoins(db, context)
                         logger.info("onDestructiveMigration Loaded coins count: $loadedCount")
                     }
+
+                    override fun onOpen(db: SupportSQLiteDatabase) {
+                        super.onOpen(db)
+                        repairKnownTokenMetadata(db)
+                    }
                 })
 //                .setQueryCallback({ sqlQuery, bindArgs ->
 //                    println("SQL Query: $sqlQuery SQL Args: $bindArgs")
@@ -79,6 +84,20 @@ abstract class MarketDatabase : RoomDatabase() {
             db.query("select 1", null)
 
             return db
+        }
+
+        private fun repairKnownTokenMetadata(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                """
+                    UPDATE TokenEntity
+                    SET decimals = 6
+                    WHERE coinUid = 'ripple'
+                      AND blockchainUid = 'ripple'
+                      AND type = 'native'
+                      AND reference = ''
+                      AND (decimals IS NULL OR decimals != 6)
+                """.trimIndent()
+            )
         }
 
         private fun loadInitialCoins(db: SupportSQLiteDatabase, context: Context): Int {
