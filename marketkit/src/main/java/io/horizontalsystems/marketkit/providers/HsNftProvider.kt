@@ -8,7 +8,7 @@ import java.math.BigDecimal
 class HsNftProvider(baseUrl: String, apiKey: String) {
 
     private val service by lazy {
-        RetrofitUtils.build("${baseUrl}/v1/nft/", mapOf("apikey" to apiKey))
+        RetrofitUtils.build("${baseUrl}/v1/nft/", mapOf("X-API-Key" to apiKey))
             .create(HsNftApiV1::class.java)
     }
 
