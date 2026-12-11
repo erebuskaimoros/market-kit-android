@@ -105,6 +105,7 @@ class CoinSyncer(
         val addressTypes = TokenType.AddressType.values().map { it.name }
 
         var result = normalizeNear(tokenEntities)
+        result = normalizeCosmos(result)
         result = transform(
             result,
             BlockchainType.Bitcoin.uid,
@@ -165,6 +166,34 @@ class CoinSyncer(
     companion object {
         private const val NEAR_LEGACY_BLOCKCHAIN_UID = "near"
         private const val NEAR_DECIMALS = 24
+        private const val COSMOS_DECIMALS = 6
+
+        /**
+         * The backend lists native ATOM on `cosmos` without decimals. Ensure native `cosmos`
+         * always carries its 6 decimals (uatom); a no-op once the backend serves decimals = 6.
+         */
+        internal fun normalizeCosmos(tokenEntities: List<TokenEntity>): List<TokenEntity> {
+            val cosmosUid = BlockchainType.Cosmos.uid
+            val hasNative = tokenEntities.any { it.blockchainUid == cosmosUid && it.type == "native" }
+            val normalized = tokenEntities.map { entity ->
+                if (entity.blockchainUid == cosmosUid && entity.type == "native" && entity.decimals == null) {
+                    entity.copy(decimals = COSMOS_DECIMALS)
+                } else {
+                    entity
+                }
+            }
+            return if (hasNative) {
+                normalized
+            } else {
+                normalized + TokenEntity(
+                    coinUid = cosmosUid,
+                    blockchainUid = cosmosUid,
+                    type = "native",
+                    decimals = COSMOS_DECIMALS,
+                    reference = ""
+                )
+            }
+        }
 
         /**
          * The backend lists native NEAR under a separate `near` blockchain without decimals, while

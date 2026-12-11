@@ -88,6 +88,9 @@ sealed class BlockchainType : Parcelable {
     object Mayachain: BlockchainType()
 
     @Parcelize @Serializable
+    object Cosmos: BlockchainType()
+
+    @Parcelize @Serializable
     object Xrp: BlockchainType()
 
     @Parcelize @Serializable
@@ -125,6 +128,7 @@ sealed class BlockchainType : Parcelable {
             is Zano -> "zano"
             is Thorchain -> "thorchain"
             is Mayachain -> "mayachain"
+            is Cosmos -> "cosmos"
             is Xrp -> "xrp"
             is Near -> "near-protocol"
             is Unsupported -> this._uid
@@ -166,6 +170,7 @@ sealed class BlockchainType : Parcelable {
         Zano -> "zano"
         Thorchain -> "thorchain"
         Mayachain -> "mayachain"
+        Cosmos -> "cosmos"
         Xrp -> "xrp"
         Near -> "near"
         is Unsupported -> "unsupported|$uid"
@@ -202,6 +207,7 @@ sealed class BlockchainType : Parcelable {
                 "zano" -> Zano
                 "thorchain" -> Thorchain
                 "mayachain" -> Mayachain
+                "cosmos" -> Cosmos
                 "xrp" -> Xrp
                 "near-protocol" -> Near
                 else -> Unsupported(uid)

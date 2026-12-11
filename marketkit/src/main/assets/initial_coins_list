@@ -7585,7 +7585,7 @@ INSERT INTO TokenEntity VALUES('aave-usdc','arbitrum-one','eip20',6,'0x625e7708f
 INSERT INTO TokenEntity VALUES('decentralized-universal-basic-income','polygon-pos','eip20',18,'0x950e1561b7a7deb1a32a6419fd435410daf851b0');
 INSERT INTO TokenEntity VALUES('the-virtua-kolect','ethereum','eip20',18,'0xd084b83c305dafd76ae3e1b4e1f1fe2ecccb3988');
 INSERT INTO TokenEntity VALUES('eos','eos','native',null,'');
-INSERT INTO TokenEntity VALUES('cosmos','cosmos','native',null,'');
+INSERT INTO TokenEntity VALUES('cosmos','cosmos','native',6,'');
 INSERT INTO TokenEntity VALUES('siacoin','siacoin','native',null,'');
 INSERT INTO TokenEntity VALUES('the-virtua-kolect','harmony-shard-0','harmony-shard-0',null,'0xced019c13aec9dc2c641fc3bb0b24c7231f0fff1');
 INSERT INTO TokenEntity VALUES('compound-yearn-finance','ethereum','eip20',8,'0x80a2ae356fc9ef4305676f7a3e2ed04e12c33946');
